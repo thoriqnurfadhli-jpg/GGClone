@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q GGClone.zip
+      - name: Perbaiki dependensi BouncyCastle
+        run: sed -i 's/bcpkix-jdk18on:1.78.1/bcpkix-jdk15to18:1.81/' GGClone/app/build.gradle.kts
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Terima lisensi Android SDK
